@@ -47,7 +47,6 @@ Clone the repository to a directory named **CoffeeShop**.
 
 1. Open a terminal and navigate to the `CoffeeShop.Fronted` folder:
    
-   ```
 2. Install dependencies:
    ```bash
    npm install
