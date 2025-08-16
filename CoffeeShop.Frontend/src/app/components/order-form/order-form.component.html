@@ -1,0 +1,54 @@
+<h2>New Coffee Order</h2>
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="row">
+    <label>Size</label>
+    <select formControlName="size">
+      <option *ngFor="let s of validSizes" [value]="s">{{ s }}</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>Coffee Type</label>
+    <select formControlName="coffeeType">
+      <option *ngFor="let t of validCoffeeTypes" [value]="t">{{ t }}</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>Milk Type</label>
+    <select formControlName="milkType">
+      <option *ngFor="let m of validMilkTypes" [value]="m">{{ m }}</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>Sugar Count</label>
+    <input type="number" formControlName="sugarCount" min="0" />
+  </div>
+
+  <div class="row">
+    <label>
+      <input type="checkbox" formControlName="extraShot" />
+      Extra shot
+    </label>
+  </div>
+
+  <div class="row">
+    <label>Temperature</label>
+    <select formControlName="temperature">
+      <option *ngFor="let t of validTemperatures" [value]="t">{{ t }}</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>Notes</label>
+    <textarea formControlName="notes" placeholder="Any special instructions"></textarea>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" type="submit" [disabled]="submitting || form.invalid">Submit</button>
+    <a class="btn" routerLink="/">Cancel</a>
+  </div>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+</form>

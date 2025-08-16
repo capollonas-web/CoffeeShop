@@ -1,0 +1,56 @@
+<section class="header">
+  <h2>Orders</h2>
+  <div class="actions">
+    <a routerLink="/new" class="btn primary">New Order</a>
+    <button class="btn" (click)="refresh()" [disabled]="loading">Refresh</button>
+  </div>
+</section>
+
+<div class="selection-bar" *ngIf="selected.size > 0">
+  <strong>{{ selected.size }}</strong> selected
+  <span class="spacer"></span>
+  <button class="btn" (click)="copySelectedIds()">Copy IDs</button>
+  <button class="btn" (click)="viewFirstSelected()" [disabled]="selected.size === 0">View first</button>
+  <button class="btn" (click)="clearSelection()">Clear</button>
+</div>
+
+<div *ngIf="loading" class="hint">Loading…</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<table *ngIf="!loading && !error">
+  <thead>
+    <tr>
+      <th class="checkbox-cell">
+        <input type="checkbox" [checked]="isAllSelected()" (change)="toggleAll($event)" aria-label="Select all orders" />
+      </th>
+      <th>ID</th>
+      <th>Coffee Type</th> <!-- NEW -->
+      <th>Status</th>
+      <th>Retry</th>
+      <th>Created</th>
+      <th>Completed</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let o of orders"
+        (click)="onRowClick(o.id)"
+        [class.selected]="isSelected(o.id)"
+        tabindex="0"
+        (keydown.enter)="onRowClick(o.id)"
+        (keydown.space)="onRowClick(o.id); $event.preventDefault()">
+      <td class="checkbox-cell" (click)="$event.stopPropagation()">
+        <input type="checkbox" [checked]="isSelected(o.id)" (change)="toggle(o.id, $event)" [attr.aria-label]="'Select order ' + o.id" />
+      </td>
+      <td class="mono">{{ o.id }}</td>
+      <td>{{ coffeeTypeOf(o) }}</td> <!-- NEW -->
+      <td>
+        <span class="badge" [ngClass]="friendlyStatus(o.status).toLowerCase()">{{ friendlyStatus(o.status) }}</span>
+      </td>
+      <td>{{ o.retryCount }}</td>
+      <td>{{ o.createdAt | date:'short' }}</td>
+      <td>{{ o.completedAt ? (o.completedAt | date:'short') : '-' }}</td>
+      <td><a class="link" [routerLink]="['/orders', o.id]" (click)="$event.stopPropagation()">View</a></td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,25 @@
+
+<a routerLink="/" class="link">← Back to Orders</a>
+
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<section *ngIf="order as o" class="card">
+  <h2>Order <span class="mono">{{ o.id }}</span></h2>
+  <div class="status">
+    <span class="badge" [ngClass]="friendlyStatus(o.status).toLowerCase()">{{ friendlyStatus(o.status) }}</span>
+    <span *ngIf="!isTerminal()" class="hint">(refreshing every 2s)</span>
+  </div>
+
+  <dl class="meta">
+    <div><dt>Created</dt><dd>{{ o.createdAt | date:'short' }}</dd></div>
+    <div><dt>Completed</dt><dd>{{ o.completedAt ? (o.completedAt | date:'short') : '-' }}</dd></div>
+    <div><dt>Retries</dt><dd>{{ o.retryCount }}</dd></div>
+    <div *ngIf="o.failureReason"><dt>Failure Reason</dt><dd>{{ o.failureReason }}</dd></div>
+  </dl>
+
+  <h3>Payload</h3>
+  <pre *ngIf="payload(); else raw" class="payload">{{ payload() | json }}</pre>
+  <ng-template #raw>
+    <pre class="payload">{{ o.payloadJson }}</pre>
+  </ng-template>
+</section>

@@ -1,0 +1,9 @@
+
+.form { display: grid; gap: .75rem; max-width: 520px; }
+.row { display: flex; flex-direction: column; gap: .25rem; }
+input, select, textarea { padding: .5rem .6rem; border: 1px solid #ddd; border-radius: .5rem; }
+textarea { min-height: 80px; }
+.actions { display: flex; gap: .5rem; margin-top: .5rem; }
+.btn { padding: .5rem .75rem; border-radius: .5rem; border: 1px solid #ddd; background: #fafafa; cursor: pointer; }
+.btn.primary { background: #198754; color: #fff; border-color: #198754; }
+.error { color: #b00020; }

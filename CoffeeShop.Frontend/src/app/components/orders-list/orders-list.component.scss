@@ -1,0 +1,30 @@
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.actions { display: flex; gap: .5rem; }
+.btn { padding: .5rem .75rem; border-radius: .5rem; border: 1px solid #ddd; background: #fafafa; cursor: pointer; }
+.btn.primary { background: #0d6efd; color: #fff; border-color: #0d6efd; text-decoration: none; }
+.hint { color: #666; }
+.error { color: #b00020; }
+
+.selection-bar {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .5rem .75rem; background: #f3f6ff; border: 1px solid #e2e8ff; border-radius: .5rem;
+  margin-bottom: .75rem;
+}
+.selection-bar .spacer { flex: 1 1 auto; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #eee; border-radius: .75rem; overflow: hidden; }
+thead th { text-align: left; padding: .5rem .75rem; background: #f7f7f9; border-bottom: 1px solid #eee; }
+tbody td { padding: .5rem .75rem; border-bottom: 1px solid #f2f2f2; }
+
+tr { transition: background-color .15s ease; }
+tr:hover { background: #fafcff; }
+tr.selected { background: #e7f1ff; }
+
+.checkbox-cell { width: 36px; text-align: center; }
+
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: .8rem; }
+.badge { padding: .2rem .5rem; border-radius: .5rem; font-size: .8rem; }
+.badge.pending { background: #fff3cd; color: #664d03; }
+.badge.inprogress { background: #cff4fc; color: #055160; }
+.badge.ready, .badge.completed { background: #d1e7dd; color: #0f5132; }
+.badge.failed { background: #f8d7da; color: #842029; }
