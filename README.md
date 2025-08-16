@@ -20,7 +20,7 @@ A .NET-based Web API and background service for processing coffee orders, built 
 ## Setup Instructions
 
 ### Clone or Extract
-Clone the repository or extract the ZIP file to a directory named **CoffeeShop**.
+Clone the repository to a directory named **CoffeeShop**.
 
 ---
 
@@ -45,9 +45,8 @@ Clone the repository or extract the ZIP file to a directory named **CoffeeShop**
 
 ### Frontend (Angular)
 
-1. Open a terminal and navigate to the `coffee-frontend` folder:
-   ```bash
-   cd coffee-frontend
+1. Open a terminal and navigate to the `CoffeeShop.Fronted` folder:
+   
    ```
 2. Install dependencies:
    ```bash
