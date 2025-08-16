@@ -1,0 +1,109 @@
+# ☕ Coffee Order Processing System
+
+A .NET-based Web API and background service for processing coffee orders, built with asynchronous programming, Entity Framework Core, SQLite, and an Angular frontend.
+
+---
+
+## 📦 Prerequisites
+
+### Backend
+- Visual Studio Community 2022 with **ASP.NET and Web Development** workload
+- .NET 8 SDK
+- SQLite (handled automatically via NuGet `Microsoft.Data.Sqlite`)
+
+### Frontend
+- Node.js 18+
+- npm (comes with Node.js)
+- Angular CLI:
+  ```bash
+  npm install -g @angular/cli
+  ```
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Clone or Extract
+Clone the repository or extract the ZIP file into a directory named `CoffeeShop`.
+
+---
+
+### 2. Backend (API)
+
+1. Open `CoffeeShop.sln` in Visual Studio 2022.
+2. Restore NuGet packages:
+   - Right-click the solution in **Solution Explorer** → **Restore NuGet Packages**.
+3. Set `CoffeeShop.Api` as the **Startup Project**.
+4. Run the API:
+   - Press **F5** or click **Start Debugging**.
+   - The SQLite database (`coffee.db`) will be created automatically in the `CoffeeShop.Api` directory.
+5. Swagger UI:
+   - Open [https://localhost:55027/swagger](https://localhost:55027/swagger) (port may vary depending on your `launchSettings.json`).
+   - Endpoints:
+     - `POST /api/orders` — submit new order
+     - `GET /api/orders` — list all orders
+     - `GET /api/orders/{id}` — check order status
+
+---
+
+### 3. Frontend (Angular)
+
+1. Navigate to the `coffee-frontend` folder:
+   ```bash
+   cd coffee-frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Run the Angular app:
+   ```bash
+   npm run start
+   ```
+4. Open [http://localhost:4200](http://localhost:4200) in a browser.
+
+---
+
+## 🧪 Testing the System
+
+### From Swagger
+- Submit an order with:
+  ```json
+  {
+    "size": "Medium",
+    "coffeeType": "Latte",
+    "milkType": "Almond",
+    "sugarCount": 1,
+    "extraShot": true,
+    "temperature": "Hot",
+    "notes": "No foam, please"
+  }
+  ```
+- Check the order’s progress with `GET /api/orders/{id}`.
+
+### From Angular App
+1. Open [http://localhost:4200](http://localhost:4200).
+2. Go to **New Order** and submit a coffee order.
+3. You’ll be redirected to the **Order Status** page, which refreshes until your order is ready.
+4. View all orders in the **Orders List** (shows ID, Coffee Type, status, etc.).
+
+---
+
+## 🏗️ Design Decisions
+
+- **Architecture**: Clean separation of concerns across API, Core, Infrastructure, and Frontend projects; follows SOLID principles.
+- **Database**: SQLite for simplicity and portability; EF Core for ORM.
+- **Background Service**: Runs continuously via `BackgroundService` to process `Pending` orders asynchronously.
+- **Retry Logic**: Simulated errors (10% chance). Retries up to 3 times; failures logged and marked as `Failed`. 
+- **Frontend**: Angular app with dropdowns limited to valid order options (size, coffee type, milk type, temperature).
+
+---
+
+## ✅ Assumptions
+
+- Orders are stored in `PayloadJson` as a serialized JSON string.
+- No authentication/authorization is implemented (not required).
+- The API defaults to **HTTPS** in development (Visual Studio).
+- Angular connects directly to `https://localhost:55027/api/orders` (CORS enabled).
+
+---
